@@ -62,7 +62,7 @@ extract() {
 unzip_dir() {
     dir=$1
 
-    mkdir $dir
+    mkdir -p $dir
     cd $dir
     extract $dir.zip 7zip
     cd ..
@@ -78,7 +78,7 @@ mkchk() {
     dir=$1
 
     if [ ! -d $dir ] ; then
-        mkdir $dir
+        mkdir -p $dir
     fi
 }
 
@@ -86,7 +86,7 @@ mkdel() {
     dir=$1
 
     rm -rf $dir > /dev/null 2>&1
-    mkdir $dir
+    mkdir -p $dir
 }
 # }}}
 
@@ -145,7 +145,7 @@ build_library() {
             cd $PACKAGE
             ./configure --prefix=$INSTALL_DIR/system >> $LOG_FILE 2>&1
             make >> $LOG_FILE 2>&1
-            mkdir $INSTALL_DIR/system
+            mkdir -p $INSTALL_DIR/system
             make install >> $LOG_FILE 2>&1
             ;;
 
@@ -168,14 +168,69 @@ build_library() {
             extract "$PACKAGE.tar.gz" gzip >> $LOG_FILE 2>&1
             patch $PACKAGE
             cd $PACKAGE
-            mkdir build/windows
+            mkdir -p build/windows
             cd build/windows
             cmake -G "MSYS Makefiles" -DCMAKE_CONFIGURATION-TYPES="Release" -DGKLIB_PATH="../../GKlib" ../.. >> $LOG_FILE 2>&1
             make >> $LOG_FILE 2>&1
-            mkdir $INSTALL_DIR/$PACKAGE
-            mkdir $INSTALL_DIR/$PACKAGE/bin
-            mkdir $INSTALL_DIR/$PACKAGE/include
-            mkdir $INSTALL_DIR/$PACKAGE/lib
+            mkdir -p $INSTALL_DIR/$PACKAGE
+            mkdir -p $INSTALL_DIR/$PACKAGE/bin
+            mkdir -p $INSTALL_DIR/$PACKAGE/include
+            mkdir -p $INSTALL_DIR/$PACKAGE/lib
+
+# --- DEBUG INFO START ---
+            echo "--------------------------------------------------------"
+            echo "tttt, DEBUG INFO: Verifying Sources & Copying (PWD: $(pwd))"
+            echo "--------------------------------------------------------"
+# -----------------------------------------------------------
+            # 1. 检查并复制可执行文件 (处理通配符 *.exe)
+            # -----------------------------------------------------------
+            TARGET_BIN="$INSTALL_DIR/$PACKAGE/bin"
+            # 使用 ls 检查通配符是否存在，重定向错误输出以免刷屏
+            if ls programs/*.exe >/dev/null 2>&1; then
+                echo "tttt, [OK] Found source: programs/*.exe"
+                echo "tttt,      Target:       $TARGET_BIN"
+                # 移除 -p 以防止 stat 错误，添加 -v 显示详细信息
+                # cp -v programs/*.exe "$TARGET_BIN"
+            else
+                echo "tttt, [ERROR] Source NOT FOUND: programs/*.exe"
+                echo "tttt,         Listing 'programs' dir content:"
+            fi
+            echo "...."
+
+# -----------------------------------------------------------
+            # 2. 检查并复制头文件 (metis.h)
+            # -----------------------------------------------------------
+            SRC_INC="../../include/metis.h"
+            TARGET_INC="$INSTALL_DIR/$PACKAGE/include"
+            
+            if [ -f "$SRC_INC" ]; then
+                echo "tttt, [OK] Found source: $SRC_INC"
+                echo "tttt,      Target:       $TARGET_INC"
+                # cp -v "$SRC_INC" "$TARGET_INC"
+            else
+                echo "tttt, [ERROR] Source NOT FOUND: $SRC_INC"
+            fi
+            echo "...."
+# -----------------------------------------------------------
+            # 3. 检查并复制静态库 (libmetis.a)
+            # -----------------------------------------------------------
+            SRC_LIB="libmetis/libmetis.a"
+            TARGET_LIB="$INSTALL_DIR/$PACKAGE/lib"
+
+            if [ -f "$SRC_LIB" ]; then
+                echo "tttt, [OK] Found source: $SRC_LIB"
+                echo "tttt,      Target:       $TARGET_LIB"
+                # cp -v "$SRC_LIB" "$TARGET_LIB"
+            else
+                echo "tttt, [ERROR] Source NOT FOUND: $SRC_LIB"
+                echo "tttt,         Listing 'libmetis' dir content:"
+                # ls -F libmetis/ || echo "Dir 'libmetis' not found"
+            fi
+            
+            echo "--------------------------------------------------------"
+# --- DEBUG INFO END ---
+
+
             cp -p programs/*.exe $INSTALL_DIR/$PACKAGE/bin
             cp -p ../../include/metis.h $INSTALL_DIR/$PACKAGE/include
             cp -p libmetis/libmetis.a $INSTALL_DIR/$PACKAGE/lib
@@ -186,15 +241,70 @@ build_library() {
             extract "$PACKAGE.tar.gz" gzip >> $LOG_FILE 2>&1
             patch $PACKAGE
             cd $PACKAGE
-            mkdir build/windows
+            mkdir -p build/windows
             cd build/windows
             cmake -G "MSYS Makefiles" -DCMAKE_CONFIGURATION-TYPES="Release" -DGKLIB_PATH="../../metis/GKlib" ../.. >> $LOG_FILE 2>&1
             $BUILD_HOME/parmetis_includes_hack.pl
             make >> $LOG_FILE 2>&1
-            mkdir $INSTALL_DIR/$PACKAGE
-            mkdir $INSTALL_DIR/$PACKAGE/bin
-            mkdir $INSTALL_DIR/$PACKAGE/include
-            mkdir $INSTALL_DIR/$PACKAGE/lib
+
+            mkdir -p $INSTALL_DIR/$PACKAGE
+            mkdir -p $INSTALL_DIR/$PACKAGE/bin
+            mkdir -p $INSTALL_DIR/$PACKAGE/include
+            mkdir -p $INSTALL_DIR/$PACKAGE/lib
+
+# --- DEBUG INFO START ---
+            echo "--------------------------------------------------------"
+            echo "tttt, DEBUG INFO: Verifying Sources & Copying (PWD: $(pwd))"
+            echo "--------------------------------------------------------"
+# -----------------------------------------------------------
+            # 1. 检查并复制可执行文件 (处理通配符 *.exe)
+            # -----------------------------------------------------------
+            TARGET_BIN="$INSTALL_DIR/$PACKAGE/bin"
+            # 使用 ls 检查通配符是否存在，重定向错误输出以免刷屏
+            if ls programs/*.exe >/dev/null 2>&1; then
+                echo "tttt, [OK] Found source: programs/*.exe"
+                echo "tttt,      Target:       $TARGET_BIN"
+                # 移除 -p 以防止 stat 错误，添加 -v 显示详细信息
+                # cp -v programs/*.exe "$TARGET_BIN"
+            else
+                echo "tttt, [ERROR] Source NOT FOUND: programs/*.exe"
+                echo "tttt,         Listing 'programs' dir content:"
+            fi
+            echo "...."
+
+# -----------------------------------------------------------
+            # 2. 检查并复制头文件 (metis.h)
+            # -----------------------------------------------------------
+            SRC_INC="../../include/metis.h"
+            TARGET_INC="$INSTALL_DIR/$PACKAGE/include"
+            
+            if [ -f "$SRC_INC" ]; then
+                echo "tttt, [OK] Found source: $SRC_INC"
+                echo "tttt,      Target:       $TARGET_INC"
+                # cp -v "$SRC_INC" "$TARGET_INC"
+            else
+                echo "tttt, [ERROR] Source NOT FOUND: $SRC_INC"
+            fi
+            echo "...."
+# -----------------------------------------------------------
+            # 3. 检查并复制静态库 (libmetis.a)
+            # -----------------------------------------------------------
+            SRC_LIB="libmetis/libmetis.a"
+            TARGET_LIB="$INSTALL_DIR/$PACKAGE/lib"
+
+            if [ -f "$SRC_LIB" ]; then
+                echo "tttt, [OK] Found source: $SRC_LIB"
+                echo "tttt,      Target:       $TARGET_LIB"
+                # cp -v "$SRC_LIB" "$TARGET_LIB"
+            else
+                echo "tttt, [ERROR] Source NOT FOUND: $SRC_LIB"
+                echo "tttt,         Listing 'libmetis' dir content:"
+                # ls -F libmetis/ || echo "Dir 'libmetis' not found"
+            fi
+            
+            echo "--------------------------------------------------------"
+# --- DEBUG INFO END ---
+
             cp -p programs/*.exe $INSTALL_DIR/$PACKAGE/bin
             cp -p ../../metis/include/metis.h $INSTALL_DIR/$PACKAGE/include
             cp -p ../../include/parmetis.h $INSTALL_DIR/$PACKAGE/include
@@ -210,10 +320,10 @@ build_library() {
             cd $PACKAGE
             make serial   >> $LOG_FILE 2>&1
             make parallel >> $LOG_FILE 2>&1
-            mkdir $INSTALL_DIR/$PACKAGE
-            mkdir $INSTALL_DIR/$PACKAGE/bin
-            mkdir $INSTALL_DIR/$PACKAGE/include
-            mkdir $INSTALL_DIR/$PACKAGE/lib
+            mkdir -p $INSTALL_DIR/$PACKAGE
+            mkdir -p $INSTALL_DIR/$PACKAGE/bin
+            mkdir -p $INSTALL_DIR/$PACKAGE/include
+            mkdir -p $INSTALL_DIR/$PACKAGE/lib
             cp -p *.exe $INSTALL_DIR/$PACKAGE/bin
             cp -p libmgrid.a $INSTALL_DIR/$PACKAGE/lib
             cp -p libparmgrid.a $INSTALL_DIR/$PACKAGE/lib
@@ -232,7 +342,7 @@ build_library() {
             cd $PACKAGE/src
             make scotch   >> $LOG_FILE 2>&1
             make ptscotch >> $LOG_FILE 2>&1
-            mkdir $INSTALL_DIR/$PACKAGE
+            mkdir -p $INSTALL_DIR/$PACKAGE
             make install prefix=$INSTALL_DIR/$PACKAGE >> $PACKAGE.log 2>&1
             export PTHREADS_HOME=
             ;;
@@ -245,7 +355,7 @@ build_library() {
             cp -p $MINGW_HOME/bin/libstdc++-6.dll utils
             ./configure --prefix=$INSTALL_DIR >> $LOG_FILE 2>&1
             make >> $LOG_FILE 2>&1
-            mkdir $INSTALL_DIR/$PACKAGE
+            mkdir -p $INSTALL_DIR/$PACKAGE
             make install prefix=$INSTALL_DIR/$PACKAGE >> $LOG_FILE 2>&1
             export CPPFLAGS=
             ;;

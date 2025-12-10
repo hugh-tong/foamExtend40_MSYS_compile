@@ -1,6 +1,22 @@
 # git-ls-files --others --exclude-from=.git/info/exclude
 # Lines that start with '#' are comments.
 
+# NOTE: tttt modified from foam-extend-4.0 .gitignore
+# suitble for windows version OpenFOAM
+
+*.log
+**/releasePackages/**
+**/downloads/**
+**/dlfcn-win32-master/**
+**/mesquite-2.1.2/**
+**/pthreads-w32-2-9-1-release/**
+**/CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+**/mingwBuild/x64/build/**
+**/mingwBuild/x64/install/**
+
 # editor and misc backup files - anywhere
 *~
 .*~

@@ -2,7 +2,7 @@
 #----------------------------------*-sh-*--------------------------------------
 # =========                 |
 # \\      /  F ield         | foam-extend: Open Source CFD
-#  \\    /   O peration     | Version:     4.0
+#  \\    /   O peration     | Version:     4.1
 #   \\  /    A nd           | Web:         http://www.foam-extend.org
 #    \\/     M anipulation  | For copyright notice see file Copyright
 #------------------------------------------------------------------------------
@@ -36,14 +36,16 @@
 #
 #------------------------------------------------------------------------------
 
-export PROGRAMS_HOME=/c/Programs
+# export PROGRAMS_HOME=/c/Programs
+export PROGRAMS_HOME=/d/OpenFOAM
 
 # {{{ DEFINE USER EDITABLE FUNCTIONS
 set_system_paths() {
     echo "Setting environment variables for user-defined installed system tools and utilities ..."
     export CMAKE_HOME=$PROGRAMS_HOME/cmake-3.2.3-win32-x86
     export GIT_HOME=$PROGRAMS_HOME/Git
-    export JAVA_HOME="/c/Program Files/Java/jre1.8.0_45"
+    # export JAVA_HOME="/c/Program Files/Java/jre1.8.0_45"
+    export JAVA_HOME=$PROGRAMS_HOME/Java
     #export MINGW_HOME=$PROGRAMS_HOME/x86_64-4.8.2-release-win32-seh-rt_v3-rev3/mingw64
     export MINGW_HOME=$PROGRAMS_HOME/mingw64
     export MPI_ROOTDIR=$PROGRAMS_HOME/OpenMPI_v1.6.1-x64
@@ -54,14 +56,27 @@ set_system_paths() {
     export PYTHON_HOME=$PROGRAMS_HOME/Python27
     export SUBVERSION_HOME=$PROGRAMS_HOME/svn-win32-1.8.13
     export WGET_HOME=$PROGRAMS_HOME/wget-1.11.4-1
-    export ZIP_HOME="/c/Program Files/7-Zip"
+    export ZIP_HOME=$PROGRAMS_HOME/7-Zip
 }
 
 add_to_path() {
     echo
     echo "Adding user-defined installed system tools to PATH ..."
+    # export PATH=$ZIP_HOME:$PATH
+    # export PATH=$WGET_HOME/bin:$PATH
+    # export PATH=$JAVA_HOME/bin:$PATH
+    # export PATH=$PYTHON_HOME:$PATH
+    # export PATH=$SUBVERSION_HOME/bin:$PATH
+    # export PATH=$GIT_HOME/cmd:$PATH
+    # export PATH=$PARAVIEW_HOME/bin:$PATH
+    # export PATH=$PERL_HOME/bin:$PATH
+    # export PATH=$CMAKE_HOME/bin:$PATH
+    # export PATH=$MPI_ROOTDIR/bin:$PATH
+    # export PATH=$PEXPORTS_HOME/bin:$PATH
+    # export PATH=$MINGW_HOME/bin:$PATH
+
     export PATH=$ZIP_HOME:$PATH
-    export PATH=$WGET_HOME/bin:$PATH
+    #export PATH=$WGET_HOME/bin:$PATH
     export PATH=$JAVA_HOME/bin:$PATH
     export PATH=$PYTHON_HOME:$PATH
     export PATH=$SUBVERSION_HOME/bin:$PATH
@@ -70,6 +85,7 @@ add_to_path() {
     export PATH=$PERL_HOME/bin:$PATH
     export PATH=$CMAKE_HOME/bin:$PATH
     export PATH=$MPI_ROOTDIR/bin:$PATH
+    export PATH=$PERL_HOME/../c/bin:$PATH
     export PATH=$PEXPORTS_HOME/bin:$PATH
     export PATH=$MINGW_HOME/bin:$PATH
 }

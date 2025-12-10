@@ -12,10 +12,10 @@
 
 
 /* Externals from getopt.c */
-//extern char *gk_optarg;
-//extern int gk_optind;
-//extern int gk_opterr;
-//extern int gk_optopt;
+extern char *gk_optarg;
+extern int gk_optind;
+extern int gk_opterr;
+extern int gk_optopt;
 
 
 /*! \brief The structure that stores the information about the command-line options
